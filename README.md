@@ -196,12 +196,9 @@ Installable on mobile and desktop with offline-capable service worker caching.
 
 ## Architecture
 
-```
-Browser --> Caddy (HTTPS) --> API (Go :8080) --> PostgreSQL
-                          --> Web (Vite :5173)   Redis
-```
+![PlanA system architecture: browser/PWA and webhook senders hit Caddy, which fans out to the Vite-served frontend and the Go API. The API is a single binary with chi router, OAuth, REST handlers, a realtime WebSocket hub, webhook deliverer, email, AI/VCS provider abstractions, and an auth/JWT service — backed by PostgreSQL 16 and Redis 7, with external links to GitHub/Google OAuth, Resend, and the configured AI provider.](docs/diagrams/PlanA-Architecture.png)
 
-The API runs database migrations on startup. No separate migration step needed.
+The API is a single Go binary. Database migrations run automatically on startup — no separate migration step. Source diagram: [docs/diagrams/architecture.puml](docs/diagrams/architecture.puml).
 
 ---
 
