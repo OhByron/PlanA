@@ -58,4 +58,12 @@ jobs:
       - run: go test ./...
 
       - name: gofmt
-        run: test -z "$(gofmt -l .)"
+        run: |
+          bad=$(gofmt -l .)
+          if [ -n "$bad" ]; then
+            echo "::error::gofmt reports unformatted files:"
+            echo "$bad"
+            echo "--- diff ---"
+            gofmt -d $bad
+            exit 1
+          fi
