@@ -3,9 +3,9 @@
 **Open-source Agile project management built for how teams actually work.**
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
-[![Go](https://img.shields.io/badge/Go-1.22+-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Go](https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 PlanA is a project management platform for software teams practising Scrum, Kanban, or Shape Up. It combines **visual dependency planning** with **execution tracking** in a single, self-hostable tool — no per-seat pricing, no vendor lock-in.
@@ -46,13 +46,13 @@ Get PlanA running locally in under 5 minutes.
 | Docker & Docker Compose | Latest | [get-docker](https://docs.docker.com/get-docker/) |
 | Node.js | >= 22 | [nodejs.org](https://nodejs.org/) |
 | pnpm | >= 10 | [pnpm.io](https://pnpm.io/) |
-| Go | >= 1.22 | [go.dev](https://go.dev/) |
+| Go | >= 1.25 | [go.dev](https://go.dev/) |
 
 ### 1. Clone and configure
 
 ```bash
 git clone https://github.com/OhByron/PlanA.git
-cd ProjectA
+cd PlanA
 cp .env.example .env
 ```
 
@@ -84,6 +84,8 @@ cd apps/web && pnpm dev
 
 Navigate to **http://localhost:5173** in your browser. You should see the PlanA login/signup screen.
 
+> **First-time sign-in?** The "Continue with GitHub" / "Continue with Google" buttons require OAuth credentials in `apps/api/.env` — see **[docs/oauth-setup.md](docs/oauth-setup.md)** for the step-by-step. For a quick poke-around without registering OAuth apps, the login page (in `ENV=development`) shows a **Dev Login** button that mints a test user JWT.
+
 ### Troubleshooting
 
 | Problem | Fix |
@@ -93,6 +95,7 @@ Navigate to **http://localhost:5173** in your browser. You should see the PlanA 
 | Port 5173 already in use | Another Vite dev server is running — stop it or run `pnpm dev --port 5174` |
 | API can't connect to database | Ensure Docker containers are running: `docker compose ps` |
 | `pnpm: command not found` | Install pnpm: `npm install -g pnpm` |
+| "Continue with GitHub/Google" lands on a 404 | OAuth credentials missing or wrong — see [docs/oauth-setup.md](docs/oauth-setup.md). To skip setup for now, use the **Dev Login** button on the login page (visible when `ENV=development`). |
 
 ### Production (Docker)
 
