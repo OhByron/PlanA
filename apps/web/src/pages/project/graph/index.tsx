@@ -176,8 +176,13 @@ function GraphPageInner() {
   const [nodes, setNodes] = useState<Node[]>([]);
   const appliedKeyRef = useRef('');
   const wasDirtyRef = useRef(false);
+  // Hold the latest layout in a ref so the reset effect below can read it
+  // without re-firing whenever the layout recomputes. The reset must only
+  // run on structural / dirty-state changes.
   const layoutRef = useRef(allLayoutNodes);
-  layoutRef.current = allLayoutNodes;
+  useEffect(() => {
+    layoutRef.current = allLayoutNodes;
+  });
   const isDirty = draft.isDirty;
 
   // Full position reset on structural changes or commit/discard
