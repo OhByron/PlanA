@@ -4,16 +4,13 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { WorkItem } from '@projecta/types';
 import { useMyWorkItems } from '../hooks/use-my-work-items';
-import { useAuth } from '../auth/auth-context';
 import { TypeIcon } from '../components/type-icon';
 import { PriorityIndicator } from '../components/priority-indicator';
 import { StatusBadge } from '../components/status-badge';
 import { api } from '../lib/api-client';
-import { toProject } from '../lib/api-transforms';
 
 export function MyWorkPage() {
   const { t } = useTranslation();
-  const { user } = useAuth();
   const { data: items = [], isLoading } = useMyWorkItems();
 
   // Fetch project names for all unique project IDs in a single query

@@ -35,6 +35,8 @@ jobs:
       # `types` field. Each build step also typechecks, so this covers both.
       - run: pnpm -r build
 
+      - run: pnpm -r lint
+
   api:
     name: API (vet + test + build)
     runs-on: ubuntu-latest
@@ -54,3 +56,14 @@ jobs:
       - run: go vet ./...
 
       - run: go test ./...
+
+      - name: gofmt
+        run: |
+          bad=$(gofmt -l .)
+          if [ -n "$bad" ]; then
+            echo "::error::gofmt reports unformatted files:"
+            echo "$bad"
+            echo "--- diff ---"
+            gofmt -d $bad
+            exit 1
+          fi

@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link } from '@tanstack/react-router';
-import { Badge, Select } from '@projecta/ui';
-import type { WorkItem } from '@projecta/types';
+import { Select } from '@projecta/ui';
+import type { Epic, Sprint, WorkItem } from '@projecta/types';
 import { useTranslation } from 'react-i18next';
 import { useWorkItems } from '../../hooks/use-work-items';
 import { useSprints, useSprintItems } from '../../hooks/use-sprints';
 import { useEpics } from '../../hooks/use-epics';
-import { useProjectMembers } from '../../hooks/use-project-members';
+import { useProjectMembers, type ProjectMember } from '../../hooks/use-project-members';
 import { useProjectBlockedStatus } from '../../hooks/use-project-dependencies';
 import { useBurndown } from '../../hooks/use-burndown';
 import { StatusBadge } from '../../components/status-badge';
@@ -71,16 +71,16 @@ export function ReportsPage() {
         )}
       </div>
 
-      <VelocityChart sprints={sprints} allItems={items} />
+      <VelocityChart sprints={sprints} />
       {displaySprint && (
-        <SprintProgress sprint={displaySprint} items={sprintItems} allItems={items} />
+        <SprintProgress sprint={displaySprint} items={sprintItems} />
       )}
       {displaySprint && (
         <BurndownChart projectId={projectId} sprintId={displaySprint.id} sprintName={displaySprint.name} />
       )}
       <EpicProgress epics={epics} items={items} projectId={projectId} />
       {displaySprint && (
-        <TeamWorkload items={sprintItems} allItems={items} members={members} />
+        <TeamWorkload items={sprintItems} members={members} />
       )}
       <BlockedReport items={items} blockedItems={blockedItems} projectId={projectId} />
     </div>
@@ -90,10 +90,8 @@ export function ReportsPage() {
 // --- Velocity Chart ---
 function VelocityChart({
   sprints,
-  allItems,
 }: {
-  sprints: import('@projecta/types').Sprint[];
-  allItems: WorkItem[];
+  sprints: Sprint[];
 }) {
   const { t } = useTranslation();
   const completedSprints = sprints
@@ -295,11 +293,9 @@ function VelocityChart({
 function SprintProgress({
   sprint,
   items,
-  allItems,
 }: {
-  sprint: import('@projecta/types').Sprint;
+  sprint: Sprint;
   items: WorkItem[];
-  allItems: WorkItem[];
 }) {
   const { t } = useTranslation();
   const statusCounts = useMemo(() => {
@@ -368,7 +364,7 @@ function EpicProgress({
   items,
   projectId,
 }: {
-  epics: import('@projecta/types').Epic[];
+  epics: Epic[];
   items: WorkItem[];
   projectId: string;
 }) {
@@ -420,12 +416,10 @@ function EpicProgress({
 // --- Team Workload ---
 function TeamWorkload({
   items,
-  allItems,
   members,
 }: {
   items: WorkItem[];
-  allItems: WorkItem[];
-  members: import('../../hooks/use-project-members').ProjectMember[];
+  members: ProjectMember[];
 }) {
   const { t } = useTranslation();
   const workload = useMemo(() => {
@@ -665,32 +659,6 @@ function BurndownChart({
           <span className="inline-block h-2 w-2 rounded-full bg-red-500" />
           {t('reports.behind')}
         </span>
-      </div>
-    </Section>
-  );
-}
-
-// --- Test Coverage ---
-function TestCoverage() {
-  return (
-    <Section title="Test Coverage" subtitle="Import test results to track coverage">
-      <div className="rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-500 space-y-2">
-        <p>Test results can be imported from any CI pipeline or test framework:</p>
-        <div className="font-mono text-xs bg-gray-50 rounded p-3 space-y-1">
-          <p className="text-gray-400"># JUnit XML (Cypress, Playwright, pytest, Jest, etc.)</p>
-          <p>curl -X POST {window.location.origin}/api/projects/PROJECT_ID/test-results/junit \</p>
-          <p className="pl-4">-H &quot;Authorization: Bearer TOKEN&quot; \</p>
-          <p className="pl-4">-H &quot;Content-Type: application/xml&quot; \</p>
-          <p className="pl-4">-d @test-results.xml</p>
-          <p className="mt-2 text-gray-400"># Webhook (any tool)</p>
-          <p>curl -X POST {window.location.origin}/api/projects/PROJECT_ID/test-results/webhook \</p>
-          <p className="pl-4">-H &quot;Authorization: Bearer TOKEN&quot; \</p>
-          <p className="pl-4">-H &quot;Content-Type: application/json&quot; \</p>
-          <p className="pl-4">-d &apos;{'{'}&quot;test_name&quot;:&quot;test_#42_login&quot;,&quot;status&quot;:&quot;pass&quot;,&quot;source&quot;:&quot;cypress&quot;{'}'}&apos;</p>
-        </div>
-        <p className="text-xs text-gray-400">
-          Include <code className="bg-gray-100 px-1 rounded">#42</code> in your test name to auto-link results to story #42.
-        </p>
       </div>
     </Section>
   );

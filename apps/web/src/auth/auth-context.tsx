@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } else {
       setIsLoading(false);
     }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   const login = useCallback(async (newToken: string) => {
     setToken(newToken);

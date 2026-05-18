@@ -1,8 +1,8 @@
 import React, { useMemo, useState, useCallback, useRef } from 'react';
 import { useParams, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Select, cn } from '@projecta/ui';
-import type { WorkItem, Epic } from '@projecta/types';
+import { Select, cn } from '@projecta/ui';
+import type { WorkItem } from '@projecta/types';
 import { useWorkItems, useUpdateWorkItem } from '../../hooks/use-work-items';
 import { useEpics, useUpdateEpic } from '../../hooks/use-epics';
 import { useSprints } from '../../hooks/use-sprints';
@@ -287,7 +287,6 @@ export function GanttPage() {
 
   // --- Capacity panel data ---
   const capacityData = useMemo(() => {
-    const memberMap = new Map(members.map((m) => [m.id, m]));
     const sprintList = sprints.filter((s) => s.startDate && s.endDate).sort((a, b) =>
       new Date(a.startDate!).getTime() - new Date(b.startDate!).getTime());
 

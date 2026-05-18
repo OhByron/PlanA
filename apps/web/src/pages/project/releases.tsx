@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Input, Select, Badge } from '@projecta/ui';
+import { Button, Input, Badge } from '@projecta/ui';
 import { useReleases, useCreateRelease } from '../../hooks/use-releases';
 import { useSprints } from '../../hooks/use-sprints';
 

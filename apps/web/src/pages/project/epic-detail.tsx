@@ -1,11 +1,10 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useParams, Link } from '@tanstack/react-router';
-import { Button, Input, Textarea, Select, Badge, cn } from '@projecta/ui';
+import { Button, Input, Textarea, Select, cn } from '@projecta/ui';
 import { useTranslation } from 'react-i18next';
-import type { Priority, WorkItemType } from '@projecta/types';
+import type { Priority, WorkItem } from '@projecta/types';
 import { useEpic, useUpdateEpic } from '../../hooks/use-epics';
-import { useWorkItems, useCreateWorkItem, useUpdateWorkItem } from '../../hooks/use-work-items';
-import { useCreateAcceptanceCriterion } from '../../hooks/use-acceptance-criteria';
+import { useWorkItems, useUpdateWorkItem } from '../../hooks/use-work-items';
 import { api } from '../../lib/api-client';
 import { useProjectMembers } from '../../hooks/use-project-members';
 import { TypeIcon } from '../../components/type-icon';
@@ -32,7 +31,6 @@ export function EpicDetailPage() {
     (item) => !item.parentId || !epicItems.some((ei) => ei.id === item.parentId),
   );
   const { data: members = [] } = useProjectMembers(projectId);
-  const createItem = useCreateWorkItem(projectId);
 
   const updateItem = useUpdateWorkItem(projectId);
   const [editingTitle, setEditingTitle] = useState(false);
@@ -418,7 +416,7 @@ function EpicItemRow({
   onRemove,
   removeLabel,
 }: {
-  item: import('@projecta/types').WorkItem;
+  item: WorkItem;
   projectId: string;
   assignee: { name: string } | undefined;
   childInfo: string | undefined;

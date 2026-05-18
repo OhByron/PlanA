@@ -29,14 +29,8 @@ import { useBulkCommitDependencies } from '../../../hooks/use-bulk-commit-depend
 import { useEpics, useCreateEpic, useUpdateEpic, useDeleteEpic } from '../../../hooks/use-epics';
 import { useSprints, useCreateSprint } from '../../../hooks/use-sprints';
 import { useEpicDependencies } from '../../../hooks/use-container-dependencies';
-import {
-  GraphWorkItemNode,
-  type GraphNodeData,
-} from '../../../components/graph/graph-work-item-node';
-import {
-  GraphEpicNode,
-  type EpicNodeData,
-} from '../../../components/graph/graph-epic-node';
+import { GraphWorkItemNode } from '../../../components/graph/graph-work-item-node';
+import { GraphEpicNode } from '../../../components/graph/graph-epic-node';
 import {
   DependencyEdge,
   EdgeMarkerDefs,
@@ -118,7 +112,7 @@ function GraphPageInner() {
     | { type: 'epic'; epic: Epic & { itemNumber?: number | null } }
     | null;
   const [editTarget, setEditTarget] = useState<EditTarget>(null);
-  const [dropTargetId, setDropTargetId] = useState<string | null>(null);
+  const [_dropTargetId, setDropTargetId] = useState<string | null>(null);
   const [dragToast, setDragToast] = useState<string | null>(null);
   const dragStartPos = useRef<Map<string, { x: number; y: number }>>(new Map());
 
@@ -391,7 +385,7 @@ function GraphPageInner() {
       );
     }, 2500);
     return () => { clearTimeout(timer); clearTimeout(clearTimer); };
-  }, [searchParams.highlight, nodes.length, reactFlowInstance, navigateTo, projectId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [searchParams.highlight, nodes.length, reactFlowInstance, navigateTo, projectId]);
 
   // Double-click node:
   //  - Work items → navigate to backlog with highlight

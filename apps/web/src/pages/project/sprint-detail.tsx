@@ -4,7 +4,7 @@ import { Button, Badge, Input, Select } from '@projecta/ui';
 import type { WorkItem } from '@projecta/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useSprints, useSprintItems, useRemoveSprintItem, useUpdateSprint, useAddSprintItem } from '../../hooks/use-sprints';
+import { useSprints, useSprintItems, useRemoveSprintItem, useUpdateSprint } from '../../hooks/use-sprints';
 import { useWorkItems } from '../../hooks/use-work-items';
 import { useProjectMembers } from '../../hooks/use-project-members';
 import { api } from '../../lib/api-client';
@@ -39,7 +39,6 @@ export function SprintDetailPage() {
     () => members.reduce((s, m) => s + (m.capacity ?? 0), 0),
     [members],
   );
-  const addItem = useAddSprintItem();
   const updateSprint = useUpdateSprint(projectId);
 
   const [showPicker, setShowPicker] = useState(false);

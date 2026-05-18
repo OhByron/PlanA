@@ -11,7 +11,7 @@ import {
   type DragEndEvent,
 } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import type { WorkItem, WorkItemType } from '@projecta/types';
+import type { WorkItem } from '@projecta/types';
 import { useWorkItems, useUpdateWorkItem } from '../../hooks/use-work-items';
 import { useProjectDependencies } from '../../hooks/use-project-dependencies';
 import { useProjectWorkflowStates } from '../../hooks/use-workflow-states';

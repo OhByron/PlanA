@@ -12,7 +12,7 @@ export function Sidebar() {
     localStorage.getItem('plana_sidebar_collapsed') === 'true',
   );
   const [expandedOrgs, setExpandedOrgs] = useState<Set<string> | null>(null);
-  const [expandedTeams, setExpandedTeams] = useState<Set<string> | null>(null);
+  const [_expandedTeams, setExpandedTeams] = useState<Set<string> | null>(null);
 
   // Auto-expand on first load so the user sees something immediately
   if (!expandedOrgs && tree.length > 0) {
@@ -23,7 +23,6 @@ export function Sidebar() {
   }
 
   const safeExpandedOrgs = expandedOrgs ?? new Set<string>();
-  const safeExpandedTeams = expandedTeams ?? new Set<string>();
 
   const toggle = (set: Set<string> | null, id: string, setter: (s: Set<string>) => void) => {
     const next = new Set(set ?? []);

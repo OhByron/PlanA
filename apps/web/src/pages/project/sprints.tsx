@@ -1,7 +1,7 @@
 import { useParams, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@projecta/ui';
-import type { Sprint, SprintStatus } from '@projecta/types';
+import type { SprintStatus } from '@projecta/types';
 import { useSprints } from '../../hooks/use-sprints';
 import { CreateSprintDialog } from '../../components/create-sprint-dialog';
 import { HelpOverlay } from '../../components/help-overlay';

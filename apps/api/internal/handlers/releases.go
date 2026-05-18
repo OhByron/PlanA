@@ -594,12 +594,12 @@ func (h *ReleaseHandlers) getAndRespond(w http.ResponseWriter, r *http.Request, 
 
 	// Also fetch items
 	type releaseItem struct {
-		ID         string  `json:"id"`
-		ItemNumber *int    `json:"item_number"`
-		Title      string  `json:"title"`
-		Type       string  `json:"type"`
-		StateName  string  `json:"state_name"`
-		StateColor string  `json:"state_color"`
+		ID         string `json:"id"`
+		ItemNumber *int   `json:"item_number"`
+		Title      string `json:"title"`
+		Type       string `json:"type"`
+		StateName  string `json:"state_name"`
+		StateColor string `json:"state_color"`
 	}
 
 	rows, _ := h.db.Query(r.Context(),
