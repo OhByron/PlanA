@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Badge, Select, Input, cn } from '@projecta/ui';
-import type { WorkItemStatus, Priority, WorkItemType } from '@projecta/types';
+import type { Priority, WorkItemType, WorkItem } from '@projecta/types';
 import { useWorkItem } from '../../hooks/use-work-item';
 import { useUpdateWorkItem, useWorkItems, useCreateWorkItem } from '../../hooks/use-work-items';
-import { useProjectMembers } from '../../hooks/use-project-members';
+import { useProjectMembers, type ProjectMember } from '../../hooks/use-project-members';
 import { useEpics } from '../../hooks/use-epics';
 import { useAcceptanceCriteria, useCreateAcceptanceCriterion, useUpdateAcceptanceCriterion, useDeleteAcceptanceCriterion } from '../../hooks/use-acceptance-criteria';
 import { useComments, useCreateComment } from '../../hooks/use-comments';
@@ -908,8 +908,8 @@ function ChildTasksSection({
   projectId: string;
   parentId: string;
   epicId: string | null;
-  allItems: import('@projecta/types').WorkItem[];
-  members: import('../../hooks/use-project-members').ProjectMember[];
+  allItems: WorkItem[];
+  members: ProjectMember[];
 }) {
   const { t } = useTranslation();
   const childTasks = allItems.filter((i) => i.parentId === parentId);

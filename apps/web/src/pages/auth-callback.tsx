@@ -19,7 +19,7 @@ export function AuthCallbackPage() {
     } else {
       navigate({ to: '/auth/error', search: { reason: 'missing_token' } });
     }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="flex h-screen items-center justify-center">

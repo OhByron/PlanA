@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Input, Badge, Select, Textarea } from '@projecta/ui';
+import { Button, Badge, Select, Textarea } from '@projecta/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   useRelease,

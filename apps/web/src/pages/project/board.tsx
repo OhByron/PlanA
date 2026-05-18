@@ -11,7 +11,7 @@ import {
 } from '@dnd-kit/core';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { WorkItem, WorkflowState } from '@projecta/types';
+import type { WorkItem } from '@projecta/types';
 import { cn } from '@projecta/ui';
 import { ApiError } from '../../lib/api-client';
 import { useWorkItems, useUpdateWorkItem } from '../../hooks/use-work-items';

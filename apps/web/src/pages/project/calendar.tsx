@@ -12,9 +12,6 @@ import { TypeIcon } from '../../components/type-icon';
 function startOfMonth(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), 1);
 }
-function endOfMonth(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth() + 1, 0);
-}
 function addMonths(d: Date, n: number): Date {
   return new Date(d.getFullYear(), d.getMonth() + n, 1);
 }
@@ -34,7 +31,6 @@ export function CalendarPage() {
   const [assigneeFilter, setAssigneeFilter] = useState<string>('all');
 
   const currentMember = members.find((m) => m.userId === user?.id);
-  const memberNames = useMemo(() => new Map(members.map((m) => [m.id, m.name])), [members]);
 
   // Filter items
   const filteredItems = useMemo(() => {
@@ -50,7 +46,6 @@ export function CalendarPage() {
   // Build calendar grid
   const { weeks, monthLabel } = useMemo(() => {
     const start = startOfMonth(currentMonth);
-    const end = endOfMonth(currentMonth);
     const label = start.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
 
     // Start on Monday
@@ -60,7 +55,7 @@ export function CalendarPage() {
     gridStart.setDate(gridStart.getDate() - offset);
 
     const weeks: Date[][] = [];
-    let current = new Date(gridStart);
+    const current = new Date(gridStart);
     for (let w = 0; w < 6; w++) {
       const week: Date[] = [];
       for (let d = 0; d < 7; d++) {
