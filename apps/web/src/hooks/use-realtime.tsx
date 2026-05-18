@@ -13,15 +13,15 @@ const RealtimeContext = createContext<RealtimeContextValue | null>(null);
 
 /** Provider that creates and manages the WebSocket connection. */
 export function RealtimeProvider({ children }: { children: React.ReactNode }) {
-  const clientRef = useRef<RealtimeClient | null>(null);
+  // useState's lazy initializer creates the client exactly once and survives
+  // for the lifetime of the provider. useRef + lazy-init-during-render works
+  // too, but trips eslint-plugin-react-hooks' "no refs during render" rule.
+  // useMemo is unsafe — React may discard memoized values, which would drop
+  // the live WebSocket connection.
+  const [client] = useState(() => new RealtimeClient());
   const [state, setState] = useState<ConnectionState>('disconnected');
 
-  if (!clientRef.current) {
-    clientRef.current = new RealtimeClient();
-  }
-
   useEffect(() => {
-    const client = clientRef.current!;
     const unsubState = client.onStateChange(setState);
 
     // Connect with current token
@@ -34,18 +34,18 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
       unsubState();
       client.disconnect();
     };
-  }, []);
+  }, [client]);
 
   // Reconnect when token changes (e.g., after login)
   useEffect(() => {
     const token = getToken();
-    if (token && clientRef.current) {
-      clientRef.current.connect(token);
+    if (token) {
+      client.connect(token);
     }
-  }, []);
+  }, [client]);
 
   return (
-    <RealtimeContext.Provider value={{ client: clientRef.current, state }}>
+    <RealtimeContext.Provider value={{ client, state }}>
       {children}
     </RealtimeContext.Provider>
   );
@@ -80,8 +80,15 @@ export function useRealtimeSubscription(
   callback: (event: RealtimeEvent) => void,
 ): void {
   const { client } = useRealtime();
+  // Keep latest callback in a ref so the stable wrapper below doesn't have to
+  // change identity (which would re-subscribe). Assign in an effect rather
+  // than during render to avoid mutating a ref while React is rendering.
+  // Safe because stableCallback is only invoked by async WebSocket events,
+  // not synchronously during render.
   const callbackRef = useRef(callback);
-  callbackRef.current = callback;
+  useEffect(() => {
+    callbackRef.current = callback;
+  });
 
   const stableCallback = useCallback((event: RealtimeEvent) => {
     callbackRef.current(event);
