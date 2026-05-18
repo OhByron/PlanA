@@ -2,7 +2,7 @@ import React, { useMemo, useState, useCallback, useRef } from 'react';
 import { useParams, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Select, cn } from '@projecta/ui';
-import type { WorkItem } from '@projecta/types';
+import type { WorkItem, Epic } from '@projecta/types';
 import { useWorkItems, useUpdateWorkItem } from '../../hooks/use-work-items';
 import { useEpics, useUpdateEpic } from '../../hooks/use-epics';
 import { useSprints } from '../../hooks/use-sprints';
@@ -127,7 +127,7 @@ export function GanttPage() {
         startDay: daysBetween(earliest, epicStart),
         durationDays: Math.max(1, daysBetween(epicStart, epicEnd)),
         progress, assigneeName: undefined,
-        itemNumber: (epic as any).itemNumber,
+        itemNumber: (epic as Epic & { itemNumber?: number | null }).itemNumber,
         targetDay: epic.targetDate ? daysBetween(earliest, new Date(epic.targetDate)) : null,
         isEpic: true, hasChildren,
         stateName: epic.status, stateSlug: epic.status, stateColor: '#6b7280',
@@ -166,7 +166,7 @@ export function GanttPage() {
             startDay: daysBetween(earliest, start),
             durationDays: Math.max(1, daysBetween(start, end)),
             progress: itemProgress, assigneeName: item.assigneeId ? memberNames.get(item.assigneeId) : undefined,
-            itemNumber: (item as any).itemNumber,
+            itemNumber: (item as WorkItem & { itemNumber?: number | null }).itemNumber,
             targetDay: item.targetDate ? daysBetween(earliest, new Date(item.targetDate)) : null,
             isEpic: false, hasChildren: hasKids,
             stateName: item.stateName, stateSlug: item.stateSlug, stateColor: item.stateColor,
@@ -353,7 +353,7 @@ export function GanttPage() {
       {/* Toolbar */}
       <div className="flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-2">
         <h2 className="text-sm font-semibold text-gray-700">{t('gantt.title')}</h2>
-        <Select value={filter} onChange={(e) => setFilter(e.target.value as any)} className="w-32">
+        <Select value={filter} onChange={(e) => setFilter(e.target.value as 'all' | 'epics')} className="w-32">
           <option value="all">{t('gantt.allItems')}</option>
           <option value="epics">{t('gantt.epicsOnly')}</option>
         </Select>

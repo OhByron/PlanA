@@ -49,8 +49,8 @@ export function TeamPage() {
         `/projects/${projectId}/members/${memberId}/invite`,
       );
       setInviteUrls((prev) => ({ ...prev, [memberId]: data.invite_url }));
-    } catch (err: any) {
-      alert(err.message ?? 'Failed to create invitation');
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Failed to create invitation');
     }
   };
 
