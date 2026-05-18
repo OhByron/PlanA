@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { RealtimeClient, type ConnectionState, type RealtimeEvent } from '../lib/websocket-client';
-import { getToken } from '../lib/api-client';
+import { useAuth } from '../auth/auth-context';
 
 // --- Context ---
 
@@ -20,29 +20,23 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   // the live WebSocket connection.
   const [client] = useState(() => new RealtimeClient());
   const [state, setState] = useState<ConnectionState>('disconnected');
+  const { token } = useAuth();
 
+  // Mirror the client's state into React. onStateChange fires immediately
+  // with the current state, so subscription order vs. connect doesn't matter.
+  useEffect(() => client.onStateChange(setState), [client]);
+
+  // Connect when a token is present; disconnect on logout, token change, or
+  // unmount. RealtimeClient.connect() does not close an existing socket
+  // before opening a new one, so the cleanup is what prevents stacked
+  // WebSockets across a login → logout → login sequence.
   useEffect(() => {
-    const unsubState = client.onStateChange(setState);
-
-    // Connect with current token
-    const token = getToken();
-    if (token) {
-      client.connect(token);
-    }
-
+    if (!token) return;
+    client.connect(token);
     return () => {
-      unsubState();
       client.disconnect();
     };
-  }, [client]);
-
-  // Reconnect when token changes (e.g., after login)
-  useEffect(() => {
-    const token = getToken();
-    if (token) {
-      client.connect(token);
-    }
-  }, [client]);
+  }, [client, token]);
 
   return (
     <RealtimeContext.Provider value={{ client, state }}>
