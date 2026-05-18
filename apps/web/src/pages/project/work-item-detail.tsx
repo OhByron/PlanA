@@ -103,8 +103,8 @@ export function WorkItemDetailPage() {
       );
       setAiSuggestions(result.suggestions ?? []);
       setAiQuestions(result.questions ?? []);
-    } catch (err: any) {
-      setAiQuestions([err.message ?? 'AI suggestion failed']);
+    } catch (err) {
+      setAiQuestions([err instanceof Error ? err.message : 'AI suggestion failed']);
     } finally {
       setAiLoading(false);
     }
@@ -136,8 +136,8 @@ export function WorkItemDetailPage() {
       // Show AC suggestions for user to accept/edit
       setAiSuggestions(result.acceptance_criteria ?? []);
       setAiQuestions(result.questions ?? []);
-    } catch (err: any) {
-      setAiQuestions([err.message ?? 'AI generation failed']);
+    } catch (err) {
+      setAiQuestions([err instanceof Error ? err.message : 'AI generation failed']);
     } finally {
       setAiDefectLoading(false);
     }
@@ -266,8 +266,8 @@ export function WorkItemDetailPage() {
                   if (!result.description && !result.questions?.length) {
                     setAiQuestions([t('common.error', { message: 'Empty AI response' })]);
                   }
-                } catch (err: any) {
-                  setAiQuestions([err.message ?? 'AI suggestion failed']);
+                } catch (err) {
+                  setAiQuestions([err instanceof Error ? err.message : 'AI suggestion failed']);
                 } finally {
                   setAiDescLoading(false);
                 }
@@ -932,8 +932,8 @@ function ChildTasksSection({
       }>(`/projects/${projectId}/work-items/${parentId}/suggest-decompose`, {});
       setDecompSuggestions(result.tasks ?? []);
       setDecompQuestions(result.questions ?? []);
-    } catch (err: any) {
-      setDecompQuestions([err.message ?? 'AI decomposition failed']);
+    } catch (err) {
+      setDecompQuestions([err instanceof Error ? err.message : 'AI decomposition failed']);
     } finally {
       setDecompLoading(false);
     }

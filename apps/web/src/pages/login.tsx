@@ -25,7 +25,7 @@ export function LoginPage() {
 
   // Check licence on mount
   useEffect(() => {
-    api.get<any>('/licence').then((data) => {
+    api.get<{ has_key: boolean; tier: string; organisation: string }>('/licence').then((data) => {
       if (data.has_key) {
         // Any tier (including community) with a non-empty key means licenced
         setHasLicence(true);
@@ -82,8 +82,8 @@ export function LoginPage() {
       });
       await login(data.token);
       navigate({ to: '/' });
-    } catch (err: any) {
-      setLoginError(err.message ?? 'Login failed');
+    } catch (err) {
+      setLoginError(err instanceof Error ? err.message : 'Login failed');
     }
   };
 

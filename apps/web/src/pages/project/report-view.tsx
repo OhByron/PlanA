@@ -43,8 +43,8 @@ export function ReportViewPage() {
     try {
       const data = await api.post<ReportData>(`/projects/${projectId}/reports/generate`, { type });
       setReport(data);
-    } catch (err: any) {
-      setError(err.message || 'Failed to generate report');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to generate report');
     } finally {
       setLoading(false);
     }

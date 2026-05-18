@@ -69,8 +69,8 @@ export function InvitePage() {
       });
       await login(res.token);
       navigate({ to: '/' });
-    } catch (err: any) {
-      setSubmitError(err.message ?? 'Registration failed');
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Registration failed');
     } finally {
       setSubmitting(false);
     }
