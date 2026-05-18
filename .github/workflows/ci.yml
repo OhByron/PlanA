@@ -30,8 +30,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm -r typecheck
-
+      # pnpm runs recursively in topological order. Building packages/types and
+      # packages/ui first emits their dist/, which apps/web's tsc reads via the
+      # `types` field. Each build step also typechecks, so this covers both.
       - run: pnpm -r build
 
   api:
