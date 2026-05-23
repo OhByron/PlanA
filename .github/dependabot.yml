@@ -43,6 +43,12 @@ updates:
       tiptap:
         patterns:
           - "@tiptap/*"
+    ignore:
+      # ESLint majors require flat-config review; bump deliberately, not via dependabot.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
@@ -61,3 +67,8 @@ updates:
     labels:
       - "dependencies"
       - "docker"
+    ignore:
+      # Stay on the current node major (22). Move forward deliberately with a manual PR
+      # — Docker image isn't built in CI so dependabot can't validate base-image bumps.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
