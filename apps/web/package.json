@@ -17,7 +17,7 @@
     "@projecta/types": "workspace:*",
     "@projecta/ui": "workspace:*",
     "@tanstack/react-query": "^5.100.14",
-    "@tanstack/react-router": "1.170.7",
+    "@tanstack/react-router": "1.170.8",
     "@tiptap/extension-placeholder": "^3.23.6",
     "@tiptap/pm": "^3.23.6",
     "@tiptap/react": "^3.23.6",
